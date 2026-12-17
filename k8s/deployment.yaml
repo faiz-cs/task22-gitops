@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: task22-flask
+  namespace: task22
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: task22-flask
+
+  template:
+    metadata:
+      labels:
+        app: task22-flask
+
+    spec:
+      containers:
+        - name: flask-app
+          image: faiz352/task22-flask-app:8574008
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 5000
+              name: http
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
