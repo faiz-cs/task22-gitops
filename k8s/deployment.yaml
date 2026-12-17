@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: faiz352/task22-flask-app:f5ddcde
+          image: faiz352/task22-flask-app:febfb9c
           imagePullPolicy: IfNotPresent
 
           ports:
